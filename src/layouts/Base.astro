@@ -1,0 +1,116 @@
+---
+import "@/styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  nav: "home" | "spec" | "tooling";
+}
+const { title, description, nav } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const u = (p = "") => base + p;
+const items = [
+  { id: "spec", label: "Spec", href: u("spec/") },
+  { id: "studio", label: "Studio", soon: true },
+  { id: "reader", label: "Reader", soon: true },
+  { id: "tooling", label: "Tooling", href: u("tooling/") },
+];
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0f1115" />
+    <link rel="icon" type="image/svg+xml" href={u("app-icon.svg")} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-paper focus:px-4 focus:py-2 focus:text-paper-ink">Skip to content</a>
+    <header class="sticky top-0 z-40 border-b-[1.5px] border-rule bg-[#0f1115]/95 backdrop-blur-[6px]">
+      <div class="mx-auto flex max-w-[90rem] flex-wrap items-center gap-x-6 gap-y-1 px-[max(3vw,14px)] py-2">
+        <a href={u()} class="mr-auto flex min-h-11 items-center gap-3 text-white no-underline" aria-label="Open Manga Chapters, home">
+          <img src={u("app-icon.svg")} alt="" width="34" height="34" class="size-[34px]" />
+          <span class="font-display text-[19px] leading-none tracking-[-0.01em]">Open Manga Chapters</span>
+        </a>
+        <nav aria-label="Main" class="-mx-1 flex basis-full flex-nowrap items-stretch justify-between sm:basis-auto sm:justify-start">
+          {
+            items.map((i) =>
+              i.soon ? (
+                <span
+                  aria-disabled="true"
+                  title="Coming soon"
+                  class="hatch mx-0.5 inline-flex min-h-11 cursor-not-allowed items-center gap-2 border-[1.5px] border-transparent px-2.5 text-[15px] font-semibold text-[#8a91b0] sm:mx-1 sm:px-4"
+                >
+                  {i.label}
+                  <small class="sr-only border border-rule bg-slate-ground px-1.5 text-[11px] leading-[18px] font-semibold tracking-[0.04em] text-mute uppercase md:not-sr-only">
+                    Soon
+                  </small>
+                </span>
+              ) : (
+                <a
+                  href={i.href}
+                  aria-current={nav === i.id ? "page" : undefined}
+                  class:list={[
+                    "mx-0.5 inline-flex min-h-11 items-center border-[1.5px] px-2.5 text-[15px] font-semibold no-underline transition-colors duration-150 sm:mx-1 sm:px-4",
+                    nav === i.id ? "cut tone-10 bg-[#1c2033] border-indigo-ink text-white" : "border-transparent text-foreground hover:border-rule hover:tone-10",
+                  ]}
+                >
+                  {i.label}
+                </a>
+              ),
+            )
+          }
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="mt-[clamp(48px,7vw,96px)] border-t-[1.5px] border-rule">
+      <div class="mx-auto grid max-w-[90rem] gap-x-10 gap-y-6 px-[max(3vw,14px)] py-10 text-[14px] text-mute md:grid-cols-[1.4fr_1fr_1fr]">
+        <div>
+          <p class="font-display text-lg text-white">Open Manga Chapters</p>
+          <p class="mt-2 max-w-[44ch]">
+            Specification 1.0.0, under CC BY 4.0. The JavaScript, Android and Swift libraries are 1.0.0, under the MIT licence. Studio and Reader are coming soon.
+          </p>
+        </div>
+        <nav aria-label="Site" class="flex flex-col gap-1.5">
+          <a class="text-foreground hover:text-white" href={u("spec/")}>Specification</a>
+          <a class="text-foreground hover:text-white" href={u("tooling/")}>JavaScript library</a>
+          <a class="text-foreground hover:text-white" href={u("mobile/")}>Mobile SDKs</a>
+        </nav>
+        <nav aria-label="Source code" class="flex flex-col gap-1.5">
+          <a class="text-foreground hover:text-white" href="https://github.com/filipeneves/omc-js" rel="noopener">omc-js on GitHub</a>
+          <a class="text-foreground hover:text-white" href="https://github.com/filipeneves/omc-android" rel="noopener">omc-android on GitHub</a>
+          <a class="text-foreground hover:text-white" href="https://github.com/filipeneves/omc-swift" rel="noopener">omc-swift on GitHub</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      import "@/scripts/tone";
+    </script>
+    <script>
+      // Copy buttons on code panels and install chips.
+      document.addEventListener("click", async (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLButtonElement>("button.copy[data-text]");
+        if (!b) return;
+        const label = b.textContent;
+        try {
+          await navigator.clipboard.writeText(b.dataset.text ?? "");
+          b.textContent = "Copied";
+        } catch {
+          b.textContent = "Select and copy";
+        }
+        setTimeout(() => (b.textContent = label), 1600);
+      });
+    </script>
+  </body>
+</html>

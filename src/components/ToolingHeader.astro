@@ -1,0 +1,51 @@
+---
+interface Props {
+  title: string;
+  lede: string;
+  facts: [string, string, string?][];
+  current: "js" | "mobile";
+}
+const { title, lede, facts, current } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const tabs = [
+  { id: "js", label: "JavaScript library", href: base + "tooling/" },
+  { id: "mobile", label: "Mobile SDKs", href: base + "mobile/" },
+];
+---
+
+<header class="panel px-5 pt-7 md:px-9 md:pt-9">
+  <canvas data-tone="r" data-seed={current === "js" ? 11 : 19} aria-hidden="true" class="tone-canvas"></canvas>
+  <div class="grid gap-x-10 gap-y-6 lg:grid-cols-[minmax(0,1fr)_auto]">
+    <div>
+      <h1 class="font-display text-[clamp(2rem,1.2rem+3vw,3.8rem)] leading-[1.05] tracking-[-0.015em] text-white">{title}</h1>
+      <p class="mt-4 max-w-[64ch] text-[clamp(1rem,0.95rem+0.25vw,1.12rem)] leading-relaxed text-foreground">{lede}</p>
+      <slot />
+    </div>
+    <dl class="grid content-start gap-x-6 gap-y-2 self-end border-t-[1.5px] border-rule pt-4 text-[14px] grid-cols-[max-content_minmax(0,1fr)] lg:min-w-[19rem] lg:border-t-0 lg:border-l-[1.5px] lg:pt-0 lg:pl-6">
+      {
+        facts.map(([k, v, href]) => (
+          <>
+            <dt class="text-mute">{k}</dt>
+            <dd class="text-foreground">{href ? <a class="text-indigo-hi underline underline-offset-4 hover:text-white" href={href} rel="noopener">{v}</a> : v}</dd>
+          </>
+        ))
+      }
+    </dl>
+  </div>
+  <nav aria-label="Tooling" class="mt-8 -mb-[1.5px] flex flex-wrap gap-2">
+    {
+      tabs.map((t) => (
+        <a
+          href={t.href}
+          aria-current={current === t.id ? "page" : undefined}
+          class:list={[
+            "inline-flex min-h-11 items-center border-[1.5px] px-4 text-[15px] font-semibold no-underline transition-colors duration-150",
+            current === t.id ? "cut border-indigo-ink border-b-[#0f1115] bg-[#0f1115] text-white" : "border-rule bg-[#0f1115] text-foreground hover:border-indigo-ink",
+          ]}
+        >
+          {t.label}
+        </a>
+      ))
+    }
+  </nav>
+</header>

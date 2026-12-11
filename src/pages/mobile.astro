@@ -1,0 +1,99 @@
+---
+import Base from "@/layouts/Base.astro";
+import ToolingHeader from "@/components/ToolingHeader.astro";
+import { codePanel } from "@/lib/highlight";
+import { and1, and2, and3, ios1, ios2, ios3 } from "@/lib/examples";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+
+<Base
+  title="Mobile SDKs · Open Manga Chapters"
+  description="Read and render .omc chapters on Android, iPhone and iPad with native Kotlin and Swift libraries that lay out lettering exactly like the JavaScript library."
+  nav="tooling"
+>
+  <div class="mx-auto max-w-[90rem] px-[max(3vw,14px)] pt-[var(--gutter)]">
+    <ToolingHeader
+      title="Read .omc on Android, iPhone and iPad"
+      lede="Native ports of the JavaScript library. They open chapters with every check the spec asks of a reader, lay out lettering by the §5 profile with the same results to the last digit, and draw pages with the platform's own graphics. Each comes with a page view that shows translator notes and reports taps on bubbles."
+      current="mobile"
+      facts={[
+        ["Version", "1.0.0, spec 1.0.0"],
+        ["Android", "7.0 and up (API 24), Kotlin"],
+        ["Apple", "iOS and iPadOS 15, macOS 12, Swift"],
+        ["Dependencies", "none"],
+        ["Android source", "omc-android", "https://github.com/filipeneves/omc-android"],
+        ["Swift source", "omc-swift", "https://github.com/filipeneves/omc-swift"],
+      ]}
+    />
+
+    <div class="mt-[var(--gutter)] grid grid-cols-[minmax(0,1fr)] gap-[var(--gutter)] lg:grid-cols-[15.5rem_minmax(0,1fr)]">
+      <nav aria-label="On this page" class="panel sticky top-[66px] hidden self-start p-2 lg:block">
+        <p class="px-3 pt-2 pb-2 font-display text-[15px] text-white">On this page</p>
+        {
+          [
+            ["android", "Android"],
+            ["apple", "iPhone and iPad"],
+            ["everywhere", "The same chapter everywhere"],
+          ].map(([id, t]) => (
+            <a href={`#${id}`} class="flex min-h-10 items-center border-[1.5px] border-transparent px-3 text-[14.5px] text-foreground no-underline hover:border-rule hover:tone-10">
+              {t}
+            </a>
+          ))
+        }
+      </nav>
+
+      <article class="paper prose-paper px-5 py-8 sm:px-8 md:px-12 md:py-12">
+        <h2 id="android">Android</h2>
+        <p>
+          Two artifacts. <code>omc-core</code> is plain Kotlin and runs on any JVM 11+, so servers and desktop tools can use it too: reading, validating, writing, text
+          layout, furigana and spreads. <code>omc-android</code> adds drawing to a <code>Canvas</code> or <code>Bitmap</code>, embedded fonts and a page view.
+        </p>
+        <Fragment set:html={codePanel(and1, "kotlin", and1, "Gradle · Kotlin")} />
+
+        <h3>Open a chapter and draw a page</h3>
+        <Fragment set:html={codePanel(and2, "kotlin")} />
+
+        <h3>Show it in a view</h3>
+        <Fragment set:html={codePanel(and3, "kotlin")} />
+        <p>
+          <code>OmcPageView</code> renders in the background, keeps the page's aspect ratio and draws a small marker on every bubble with a translator's note, like the
+          desktop reader. It is a plain <code>View</code>, so it also works in Jetpack Compose through <code>AndroidView</code>. Android cannot decode WOFF2 fonts, so those
+          fall back to a system font with a warning: chapters meant for Android readers should embed TTF or OTF.
+        </p>
+
+        <h2 id="apple">iPhone and iPad</h2>
+        <p>
+          One Swift package with two libraries. <code>OMC</code> uses Foundation only and also builds on Linux. <code>OMCUI</code> draws pages with CoreGraphics and
+          CoreText and adds a SwiftUI view, for iOS and iPadOS 15, macOS 12 and visionOS.
+        </p>
+        <Fragment set:html={codePanel(ios1, "swift", ios1, "Package.swift")} />
+        <p>In Xcode, choose File › Add Package Dependencies… and enter <code>https://github.com/filipeneves/omc-swift</code>.</p>
+
+        <h3>Open a chapter and draw a page</h3>
+        <Fragment set:html={codePanel(ios2, "swift")} />
+
+        <h3>Show it in SwiftUI</h3>
+        <Fragment set:html={codePanel(ios3, "swift")} />
+        <p>
+          <code>OMCPageView</code> renders off the main actor at the view's size and the screen's scale, and draws note markers when you give it a note handler. For UIKit,
+          <code>OMCPageViewController</code> wraps it in a hosting controller. On Apple platforms the learner view can add furigana with the system's own Japanese readings,
+          with no dictionary to ship.
+        </p>
+
+        <h2 id="everywhere">The same chapter everywhere</h2>
+        <p>
+          Both SDKs are line-by-line ports of the <a href={base + "tooling/"}>JavaScript library</a>, and their tests hold them to it. The expected results come from running
+          the JavaScript library over the same inputs: every text layout must come out with the same numbers, validation must report the same findings, and the writer must
+          produce the same bytes. A chapter breaks its lines, shrinks its text and places its ruby the same way in a browser, on Android and on an iPad.
+        </p>
+        <ul>
+          <li>The same reasons to reject a file, with the same error codes, and the same warnings.</li>
+          <li>Language tracks with no fallback to another language, and the learner view with furigana levels.</li>
+          <li>Translator notes, tapping a bubble, two-page spreads, E-Ink mode and reading-progress keys, as in the desktop reader.</li>
+          <li>A deterministic writer, for tools that make chapters on a phone.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,530 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T12:47:24+00:00",
+  "title": "Design System: Open Manga Chapters",
+  "extensions": {
+    "colorMeta": {
+      "slate": {
+        "role": "neutral",
+        "displayName": "Slate Ground",
+        "canonical": "#0f1115",
+        "tonalRamp": [
+          "oklch(15% 0.002 264)",
+          "oklch(26% 0.004 264)",
+          "oklch(38% 0.006 264)",
+          "oklch(49% 0.008 264)",
+          "oklch(61% 0.008 264)",
+          "oklch(72% 0.006 264)",
+          "oklch(84% 0.004 264)",
+          "oklch(95% 0.002 264)"
+        ]
+      },
+      "slate-2": {
+        "role": "neutral",
+        "displayName": "Raised Slate",
+        "canonical": "#151826",
+        "tonalRamp": [
+          "oklch(15% 0.008 274)",
+          "oklch(26% 0.013 274)",
+          "oklch(38% 0.019 274)",
+          "oklch(49% 0.025 274)",
+          "oklch(61% 0.025 274)",
+          "oklch(72% 0.019 274)",
+          "oklch(84% 0.013 274)",
+          "oklch(95% 0.008 274)"
+        ]
+      },
+      "slate-3": {
+        "role": "neutral",
+        "displayName": "Tone Slate",
+        "canonical": "#1c2033",
+        "tonalRamp": [
+          "oklch(15% 0.010 274)",
+          "oklch(26% 0.018 274)",
+          "oklch(38% 0.025 274)",
+          "oklch(49% 0.033 274)",
+          "oklch(61% 0.033 274)",
+          "oklch(72% 0.025 274)",
+          "oklch(84% 0.018 274)",
+          "oklch(95% 0.010 274)"
+        ]
+      },
+      "code-slate": {
+        "role": "neutral",
+        "displayName": "Code Slate",
+        "canonical": "#0b0d14",
+        "tonalRamp": [
+          "oklch(15% 0.004 272)",
+          "oklch(26% 0.007 272)",
+          "oklch(38% 0.010 272)",
+          "oklch(49% 0.014 272)",
+          "oklch(61% 0.014 272)",
+          "oklch(72% 0.010 272)",
+          "oklch(84% 0.007 272)",
+          "oklch(95% 0.004 272)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Ink Rule",
+        "canonical": "#353b62",
+        "tonalRamp": [
+          "oklch(15% 0.018 276)",
+          "oklch(26% 0.032 276)",
+          "oklch(38% 0.047 276)",
+          "oklch(49% 0.061 276)",
+          "oklch(61% 0.061 276)",
+          "oklch(72% 0.047 276)",
+          "oklch(84% 0.032 276)",
+          "oklch(95% 0.018 276)"
+        ]
+      },
+      "indigo": {
+        "role": "primary",
+        "displayName": "Screen Indigo",
+        "canonical": "#6366f1",
+        "tonalRamp": [
+          "oklch(15% 0.056 277)",
+          "oklch(26% 0.098 277)",
+          "oklch(38% 0.140 277)",
+          "oklch(49% 0.183 277)",
+          "oklch(61% 0.183 277)",
+          "oklch(72% 0.140 277)",
+          "oklch(84% 0.098 277)",
+          "oklch(95% 0.056 277)"
+        ]
+      },
+      "indigo-deep": {
+        "role": "primary",
+        "displayName": "Press Indigo",
+        "canonical": "#4f46e5",
+        "tonalRamp": [
+          "oklch(15% 0.063 277)",
+          "oklch(26% 0.111 277)",
+          "oklch(38% 0.158 277)",
+          "oklch(49% 0.206 277)",
+          "oklch(61% 0.206 277)",
+          "oklch(72% 0.158 277)",
+          "oklch(84% 0.111 277)",
+          "oklch(95% 0.063 277)"
+        ]
+      },
+      "indigo-press": {
+        "role": "primary",
+        "displayName": "Burnished Indigo",
+        "canonical": "#4338ca",
+        "tonalRamp": [
+          "oklch(15% 0.059 277)",
+          "oklch(26% 0.103 277)",
+          "oklch(38% 0.148 277)",
+          "oklch(49% 0.192 277)",
+          "oklch(61% 0.192 277)",
+          "oklch(72% 0.148 277)",
+          "oklch(84% 0.103 277)",
+          "oklch(95% 0.059 277)"
+        ]
+      },
+      "indigo-hi": {
+        "role": "primary",
+        "displayName": "Highlight Indigo",
+        "canonical": "#a5b4fc",
+        "tonalRamp": [
+          "oklch(15% 0.028 275)",
+          "oklch(26% 0.050 275)",
+          "oklch(38% 0.072 275)",
+          "oklch(49% 0.093 275)",
+          "oklch(61% 0.093 275)",
+          "oklch(72% 0.072 275)",
+          "oklch(84% 0.050 275)",
+          "oklch(95% 0.028 275)"
+        ]
+      },
+      "indigo-pale": {
+        "role": "primary",
+        "displayName": "Pale Indigo",
+        "canonical": "#c7d2fe",
+        "tonalRamp": [
+          "oklch(15% 0.017 274)",
+          "oklch(26% 0.030 274)",
+          "oklch(38% 0.043 274)",
+          "oklch(49% 0.056 274)",
+          "oklch(61% 0.056 274)",
+          "oklch(72% 0.043 274)",
+          "oklch(84% 0.030 274)",
+          "oklch(95% 0.017 274)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#eff1f8",
+        "tonalRamp": [
+          "oklch(15% 0.003 273)",
+          "oklch(26% 0.005 273)",
+          "oklch(38% 0.007 273)",
+          "oklch(49% 0.009 273)",
+          "oklch(61% 0.009 273)",
+          "oklch(72% 0.007 273)",
+          "oklch(84% 0.005 273)",
+          "oklch(95% 0.003 273)"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Paper Shade",
+        "canonical": "#e3e6f2",
+        "tonalRamp": [
+          "oklch(15% 0.005 275)",
+          "oklch(26% 0.008 275)",
+          "oklch(38% 0.011 275)",
+          "oklch(49% 0.015 275)",
+          "oklch(61% 0.015 275)",
+          "oklch(72% 0.011 275)",
+          "oklch(84% 0.008 275)",
+          "oklch(95% 0.005 275)"
+        ]
+      },
+      "paper-hairline": {
+        "role": "neutral",
+        "displayName": "Paper Hairline",
+        "canonical": "#cfd3e4",
+        "tonalRamp": [
+          "oklch(15% 0.006 275)",
+          "oklch(26% 0.011 275)",
+          "oklch(38% 0.016 275)",
+          "oklch(49% 0.021 275)",
+          "oklch(61% 0.021 275)",
+          "oklch(72% 0.016 275)",
+          "oklch(84% 0.011 275)",
+          "oklch(95% 0.006 275)"
+        ]
+      },
+      "paper-ink": {
+        "role": "neutral",
+        "displayName": "Paper Ink",
+        "canonical": "#12141d",
+        "tonalRamp": [
+          "oklch(15% 0.005 275)",
+          "oklch(26% 0.009 275)",
+          "oklch(38% 0.013 275)",
+          "oklch(49% 0.017 275)",
+          "oklch(61% 0.017 275)",
+          "oklch(72% 0.013 275)",
+          "oklch(84% 0.009 275)",
+          "oklch(95% 0.005 275)"
+        ]
+      },
+      "paper-edge": {
+        "role": "neutral",
+        "displayName": "Window Edge",
+        "canonical": "#0b0c12",
+        "tonalRamp": [
+          "oklch(15% 0.004 277)",
+          "oklch(26% 0.006 277)",
+          "oklch(38% 0.009 277)",
+          "oklch(49% 0.012 277)",
+          "oklch(61% 0.012 277)",
+          "oklch(72% 0.009 277)",
+          "oklch(84% 0.006 277)",
+          "oklch(95% 0.004 277)"
+        ]
+      },
+      "paper-mute": {
+        "role": "neutral",
+        "displayName": "Paper Mute",
+        "canonical": "#4a5068",
+        "tonalRamp": [
+          "oklch(15% 0.011 274)",
+          "oklch(26% 0.019 274)",
+          "oklch(38% 0.028 274)",
+          "oklch(49% 0.036 274)",
+          "oklch(61% 0.036 274)",
+          "oklch(72% 0.028 274)",
+          "oklch(84% 0.019 274)",
+          "oklch(95% 0.011 274)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Sheet Text",
+        "canonical": "#e8eaf4",
+        "tonalRamp": [
+          "oklch(15% 0.004 277)",
+          "oklch(26% 0.007 277)",
+          "oklch(38% 0.009 277)",
+          "oklch(49% 0.012 277)",
+          "oklch(61% 0.012 277)",
+          "oklch(72% 0.009 277)",
+          "oklch(84% 0.007 277)",
+          "oklch(95% 0.004 277)"
+        ]
+      },
+      "mute": {
+        "role": "neutral",
+        "displayName": "Muted Text",
+        "canonical": "#a1a8c3",
+        "tonalRamp": [
+          "oklch(15% 0.011 274)",
+          "oklch(26% 0.019 274)",
+          "oklch(38% 0.027 274)",
+          "oklch(49% 0.036 274)",
+          "oklch(61% 0.036 274)",
+          "oklch(72% 0.027 274)",
+          "oklch(84% 0.019 274)",
+          "oklch(95% 0.011 274)"
+        ]
+      },
+      "destructive": {
+        "role": "error",
+        "displayName": "Warning Rose",
+        "canonical": "#f87171",
+        "tonalRamp": [
+          "oklch(15% 0.045 22)",
+          "oklch(26% 0.080 22)",
+          "oklch(38% 0.114 22)",
+          "oklch(49% 0.149 22)",
+          "oklch(61% 0.149 22)",
+          "oklch(72% 0.114 22)",
+          "oklch(84% 0.080 22)",
+          "oklch(95% 0.045 22)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home hook and page titles in RocknRoll One 400."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section heads on slate and paper."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Panel titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Text on slate."
+      },
+      "body-paper": {
+        "displayName": "Body on paper",
+        "purpose": "Reading column, 64ch measure."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Nav items, buttons, toggles."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Code panels and the install line."
+      },
+      "caption-mono": {
+        "displayName": "Caption",
+        "purpose": "Code panel captions and table column heads, uppercase."
+      }
+    },
+    "shadows": [
+      {
+        "name": "dialog-drop",
+        "value": "0 24px 48px -16px rgb(0 0 0 / 0.75)",
+        "purpose": "The paper dialog only."
+      },
+      {
+        "name": "marker-lift",
+        "value": "0 2px 6px rgb(0 0 0 / 0.45)",
+        "purpose": "Note markers over sample page artwork only."
+      }
+    ],
+    "screentones": [
+      {
+        "name": "tone-10",
+        "value": "radial-gradient(circle, rgb(99 102 241 / 0.55) 0.75px, transparent 1.25px) / 7px 7px",
+        "purpose": "Light screen: hover and current/on states."
+      },
+      {
+        "name": "tone-30",
+        "value": "radial-gradient(circle, rgb(99 102 241 / 0.7) 1.45px, transparent 1.95px) / 7px 7px",
+        "purpose": "Mid screen: active drop target, page-image swatch."
+      },
+      {
+        "name": "tone-60",
+        "value": "radial-gradient(circle, rgb(99 102 241 / 0.9) 2.5px, transparent 3px) / 7px 7px",
+        "purpose": "Dense screen: manifest swatch, highest flat rank."
+      },
+      {
+        "name": "graded",
+        "value": "canvas, 8px pitch, 45deg grid, rgba(99,102,241,0.88), ramps tl|r|b|bl, burnished noise edge",
+        "purpose": "Hook panel, page headers, closing statement."
+      },
+      {
+        "name": "hatch",
+        "value": "repeating-linear-gradient(-45deg, rgb(53 59 98 / 0.9) 0 1px, transparent 1px 6px)",
+        "purpose": "Unreleased items."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-transition",
+        "value": "150ms ease-out",
+        "purpose": "Background, border and color changes on controls."
+      },
+      {
+        "name": "dissolve",
+        "value": "520ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Track change: lettering masked through a 9px dot grid growing 0 to 7px; 1ms under reduced motion."
+      },
+      {
+        "name": "dialog",
+        "value": "200ms fade + zoom 95%",
+        "purpose": "Dialog open and close."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Solid ink: the one action a panel asks for.",
+      "html": "<button class=\"ds-btn-primary\">Read the spec</button>",
+      "css": ".ds-btn-primary{font:600 14px/1 'IBM Plex Sans',system-ui,sans-serif;border:1.5px solid;border-radius:0;min-height:44px;padding:0 20px;cursor:pointer;transition:background-color .15s ease-out,border-color .15s ease-out,color .15s ease-out;background:#4f46e5;color:#fff;border-color:#c7d2fe;}.ds-btn-primary:hover{background:#4338ca;}.ds-btn-primary:active{transform:translateY(1px);}.ds-btn-primary:focus-visible{outline:2px solid #a5b4fc;outline-offset:2px;}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Inked outline; hover lays down a light tone.",
+      "html": "<button class=\"ds-btn-outline\">Open your own file</button>",
+      "css": ".ds-btn-outline{font:600 14px/1 'IBM Plex Sans',system-ui,sans-serif;border:1.5px solid;border-radius:0;min-height:44px;padding:0 20px;cursor:pointer;transition:background-color .15s ease-out,border-color .15s ease-out,color .15s ease-out;background:#0f1115;color:#e8eaf4;border-color:#353b62;}.ds-btn-outline:hover{border-color:#6366f1;background-image:radial-gradient(circle,rgb(99 102 241/.55) .75px,transparent 1.25px);background-size:7px 7px;}.ds-btn-outline:focus-visible{outline:2px solid #a5b4fc;outline-offset:2px;}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "No edge at rest; hover draws the rule and a light tone.",
+      "html": "<button class=\"ds-btn-ghost\">More</button>",
+      "css": ".ds-btn-ghost{font:600 14px/1 'IBM Plex Sans',system-ui,sans-serif;border:1.5px solid;border-radius:0;min-height:44px;padding:0 20px;cursor:pointer;transition:background-color .15s ease-out,border-color .15s ease-out,color .15s ease-out;background:transparent;color:#c7d2fe;border-color:transparent;}.ds-btn-ghost:hover{border-color:#353b62;background-image:radial-gradient(circle,rgb(99 102 241/.55) .75px,transparent 1.25px);background-size:7px 7px;}.ds-btn-ghost:focus-visible{outline:2px solid #a5b4fc;outline-offset:2px;}"
+    },
+    {
+      "name": "Track Toggle",
+      "kind": "chip",
+      "refersTo": "toggle",
+      "description": "A tone step: off is bare, on is tone slate under a light screen with the cut corner.",
+      "html": "<div class=\"ds-toggles\"><button class=\"ds-toggle\">raw</button><button class=\"ds-toggle ds-on\" aria-pressed=\"true\">en</button><button class=\"ds-toggle\">fr</button></div>",
+      "css": ".ds-toggles{display:flex;gap:10px;background:#0f1115;padding:10px;}.ds-toggle{position:relative;min-height:44px;min-width:44px;padding:0 12px;border:1.5px solid #353b62;border-radius:0;background:#0f1115;color:#a1a8c3;font:600 13px/1 'IBM Plex Mono',monospace;cursor:pointer;transition:background-color .15s ease-out,border-color .15s ease-out,color .15s ease-out;}.ds-toggle:hover{color:#e8eaf4;background-image:radial-gradient(circle,rgb(99 102 241/.55) .75px,transparent 1.25px);background-size:7px 7px;}.ds-toggle:focus-visible{outline:2px solid #a5b4fc;outline-offset:2px;}.ds-toggle.ds-on{border-color:#6366f1;color:#fff;background-color:#1c2033;background-image:radial-gradient(circle,rgb(99 102 241/.55) .75px,transparent 1.25px);background-size:7px 7px;}.ds-toggle.ds-on::after{content:'';position:absolute;top:-1.5px;right:-1.5px;width:14px;height:14px;pointer-events:none;background:linear-gradient(225deg,var(--cut-ground,#1c2033) 0 calc(50% - .75px),#a5b4fc calc(50% - .75px) calc(50% + .75px),transparent calc(50% + .75px));}"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "nav-item-current",
+      "description": "Bare items; the current page carries tone and the cut corner; unreleased items are hatched.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-brand\">Open Manga Chapters</span><a class=\"ds-nav-item ds-current\" href=\"#\">Spec</a><span class=\"ds-nav-item ds-soon\">Studio <small>Soon</small></span><a class=\"ds-nav-item\" href=\"#\">Tooling</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:8px;padding:8px 14px;background:rgb(15 17 21/.95);border-bottom:1.5px solid #353b62;}.ds-brand{margin-right:auto;font:400 19px/1 'RocknRoll One',sans-serif;color:#fff;letter-spacing:-.01em;}.ds-nav-item{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid transparent;color:#e8eaf4;font:600 15px/1 'IBM Plex Sans',sans-serif;text-decoration:none;transition:border-color .15s;}.ds-nav-item:hover{border-color:#353b62;background-image:radial-gradient(circle,rgb(99 102 241/.55) .75px,transparent 1.25px);background-size:7px 7px;}.ds-nav-item:focus-visible{outline:2px solid #a5b4fc;outline-offset:2px;}.ds-current{border-color:#6366f1;color:#fff;background-color:#1c2033;background-image:radial-gradient(circle,rgb(99 102 241/.55) .75px,transparent 1.25px);background-size:7px 7px;}.ds-current::after{content:'';position:absolute;top:-1.5px;right:-1.5px;width:14px;height:14px;pointer-events:none;background:linear-gradient(225deg,var(--cut-ground,#1c2033) 0 calc(50% - .75px),#a5b4fc calc(50% - .75px) calc(50% + .75px),transparent calc(50% + .75px));}.ds-soon,.ds-soon:hover{color:#8a91b0;cursor:not-allowed;border-color:transparent;background-image:repeating-linear-gradient(-45deg,rgb(53 59 98/.9) 0 1px,transparent 1px 6px);background-size:auto;}.ds-soon small{border:1px solid #353b62;background:#0f1115;padding:0 6px;font:600 11px/18px 'IBM Plex Sans',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#a1a8c3;}"
+    },
+    {
+      "name": "Inked Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "The base container: slate, one 1.5px inked edge, square, optionally toned.",
+      "html": "<div class=\"ds-sheet\"><article class=\"ds-panel\"><h3>Build on the web</h3><p>The JavaScript library reads and writes .omc in the browser.</p></article><article class=\"ds-panel ds-tone30\"><h3>Ship it in an app</h3><p>Android and Swift SDKs, same layouts.</p></article></div>",
+      "css": ".ds-sheet{display:grid;grid-template-columns:3fr 2fr;gap:10px;background:#0f1115;padding:10px;}.ds-panel{border:1.5px solid #353b62;background:#0f1115;padding:24px;color:#e8eaf4;font:400 16px/1.65 'IBM Plex Sans',sans-serif;}.ds-panel h3{margin:0 0 8px;font:400 1.5rem/1.25 'RocknRoll One',sans-serif;color:#fff;}.ds-panel p{margin:0;}.ds-tone30{background-image:radial-gradient(circle,rgb(99 102 241/.7) 1.45px,transparent 1.95px);background-size:7px 7px;}"
+    },
+    {
+      "name": "Paper Window",
+      "kind": "custom",
+      "refersTo": "paper-window",
+      "description": "Reading column cut through the sheet; numbered sections hang in the margin.",
+      "html": "<article class=\"ds-paper\"><h2><span class=\"ds-n\">3</span>Tracks</h2><p>Each track is one language. A missing translation is never replaced by another language.</p><p>Inline <code>manifest.json</code> on paper shade.</p></article>",
+      "css": ".ds-paper{background:#eff1f8;color:#12141d;border:1.5px solid #0b0c12;padding:32px 48px;font:400 16.5px/1.7 'IBM Plex Sans',sans-serif;}.ds-paper>*{max-width:64ch;}.ds-paper h2{margin:0 0 16px;font:400 2rem/1.15 'RocknRoll One',sans-serif;letter-spacing:-.01em;}.ds-n{margin-right:.35em;color:#4f46e5;font-variant-numeric:tabular-nums;}.ds-n::before{content:'§';}.ds-paper code{font:400 .86em 'IBM Plex Mono',monospace;padding:.1em .35em;background:#e3e6f2;border:1px solid #cfd3e4;}"
+    },
+    {
+      "name": "Code Panel",
+      "kind": "custom",
+      "refersTo": "code-panel",
+      "description": "A window cut back through to deep slate, with a mono caption and copy chip.",
+      "html": "<figure class=\"ds-code\"><figcaption>JavaScript<button class=\"ds-copy\">Copy</button></figcaption><pre><span class=\"k\">import</span> { openChapter } <span class=\"k\">from</span> <span class=\"s\">\"@nelen/omc-js\"</span>;</pre></figure>",
+      "css": ".ds-code{margin:0;border:1.5px solid #353b62;background:#0b0d14;}.ds-code figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 4px 4px 14px;border-bottom:1.5px solid #353b62;font:600 12px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#a1a8c3;}.ds-code pre{margin:0;padding:14px 16px 16px;font:400 13.5px/1.6 'IBM Plex Mono',monospace;color:#dfe3f5;overflow-x:auto;}.ds-code .k{color:#a5b4fc;font-weight:600;}.ds-code .s{color:#f9c784;}.ds-copy{min-height:32px;padding:0 12px;border:1.5px solid #353b62;background:#151826;color:#c7d2fe;font:600 12px/1 'IBM Plex Sans',sans-serif;letter-spacing:.02em;text-transform:none;cursor:pointer;transition:background-color .15s ease-out,border-color .15s ease-out;}.ds-copy:hover{border-color:#6366f1;background-image:radial-gradient(circle,rgb(99 102 241/.55) .75px,transparent 1.25px);background-size:5px 5px;}.ds-copy:focus-visible{outline:2px solid #a5b4fc;outline-offset:2px;}"
+    },
+    {
+      "name": "Tooltip",
+      "kind": "custom",
+      "refersTo": "tooltip",
+      "description": "A small paper window with an inked edge.",
+      "html": "<span class=\"ds-tip\">Translator note</span>",
+      "css": ".ds-tip{display:inline-block;background:#eff1f8;color:#12141d;border:1.5px solid #0b0c12;padding:6px 12px;font:500 12px/1.4 'IBM Plex Sans',sans-serif;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Screentone Sheet",
+    "overview": "The site is printed, not rendered: a manga manuscript page laid out in inked panels on a slate ground, with indigo ink applied as halftone dot screens. Every surface is a panel with one inked edge, panels sit on a 10px gutter, and the page reads as tiers of unequal panels rather than a hero over a card row. Rank is carried by tone density, not by size or hue: a bare panel, a light screen, a heavier screen, and a graded, burnished tone painted dot by dot.\n\nPaper white appears only where the page is cut open: the live sample page, reading columns (specification, library docs), dialogs and tooltips. Code panels go the other way, cut back through to a deeper slate. State is a mark, never a new color: the current item loses a corner to one diagonal stroke, and unreleased items are hatched out. The one moment of motion that belongs to the world is the dissolve: when a language track changes, the old lettering breaks up through a growing dot mask.\n\nThe palette is fixed by the product: indigo on slate, matching the apps' Tailwind preset. Everything else (type, line, tone) is in service of reading manga pages and a dense specification comfortably at length.",
+    "keyCharacteristics": [
+      "One inked line weight (1.5px) on every border and panel edge; square corners everywhere.",
+      "Indigo halftone screens at three fixed densities plus a canvas-painted graded tone.",
+      "Paper only inside cut windows; code is a window back to deep slate.",
+      "State marked by a cut corner or by hatching, not by a new hue.",
+      "RocknRoll One lettering over IBM Plex Sans text and IBM Plex Mono code."
+    ],
+    "rules": [
+      {
+        "name": "The Density Rule",
+        "body": "Tone density, not hue or size, ranks a surface: bare, then 10% screen, then 30%, then 60%, then a graded painted tone. A new emphasis level means a denser screen, never a new color.",
+        "section": "colors"
+      },
+      {
+        "name": "The Paper Window Rule",
+        "body": "Paper white appears only as a window cut through the slate (sample page, reading column, dialog, tooltip). It is never a page background or a decorative card fill.",
+        "section": "colors"
+      },
+      {
+        "name": "The Single Lettering Weight Rule",
+        "body": "RocknRoll One is used at 400 only, on slate or paper headings; it never sets body text, buttons or labels.",
+        "section": "typography"
+      },
+      {
+        "name": "The Margin Numbers Rule",
+        "body": "Specification sections are numbered §1–§10 in Press Indigo with tabular figures; from 1280px the numbers hang in the margin column, right-aligned against the heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Sheet Rule",
+        "body": "Panels, buttons, toggles and chips carry no shadow at rest or on hover. Emphasis is a tone step; only the modal dialog, and markers sitting on page artwork, cast a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** draw every border and panel edge at 1.5px, square-cornered, in Ink Rule on slate and Window Edge on paper.",
+      "**Do** rank emphasis with tone density: bare, 10%, 30%, 60%, then a graded painted tone.",
+      "**Do** mark the current item with the cut corner, and unreleased items with the hatch plus a \"Soon\" tag.",
+      "**Do** keep paper inside cut windows (sample page, reading column, dialog, tooltip) and keep code panels dark even inside paper.",
+      "**Do** keep controls at 44px minimum height with a 2px Highlight Indigo focus outline offset 2px.",
+      "**Do** lay panels on the 10px gutter in unequal tiers; use the 48px slanted gutter only between two panels of one tier."
+    ],
+    "donts": [
+      "**Don't** introduce rounded corners on panels, buttons, toggles, chips, dialogs or tooltips.",
+      "**Don't** signal state with a new hue; use the cut corner, a tone step or the hatch.",
+      "**Don't** add shadows to panels, buttons or chips; the paper dialog's drop and the marker lift over artwork are the only ones.",
+      "**Don't** set body text, buttons or labels in RocknRoll One, or use it at any weight but 400.",
+      "**Don't** use paper as a page background or a decorative card fill.",
+      "**Don't** introduce colors outside the indigo-on-slate palette and its paper windows, except the code syntax colors inside code panels."
+    ]
+  }
+}

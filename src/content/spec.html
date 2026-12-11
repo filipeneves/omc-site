@@ -1,0 +1,360 @@
+<section id="intro">
+  <h2>Open Manga Chapter (.omc)</h2>
+  <p>An <code>.omc</code> file packages one manga chapter — page scans, typeset translations in any number of languages, translator notes, covers and the fonts needed to render them — in a single, self-describing archive that is cheap to read on low-power and E-Ink devices.</p>
+  <dl class="meta">
+    <dt>Version</dt><dd>1.0.0</dd>
+    <dt>MIME type</dt><dd><code>application/vnd.open-manga-chapter+zip</code></dd>
+    <dt>Extension</dt><dd><code>.omc</code></dd>
+    <dt>Reference implementation</dt><dd><code>crates/omc-format</code> and <code>apps/studio/src-tauri/src/omc.rs</code> (Rust), <code>packages/core/src/types/omc.ts</code> and <code>packages/core/src/lib/textLayout.ts</code> (TypeScript), in openmangachapter</dd>
+  </dl>
+  <p>The key words <span class="kw">MUST</span>, <span class="kw">MUST NOT</span>, <span class="kw">SHOULD</span>, <span class="kw">SHOULD NOT</span> and <span class="kw">MAY</span> are used as described in RFC 2119. Sections marked non-normative only explain.</p>
+</section>
+
+<section id="container" data-n="1">
+  <h2><span class="n">1</span> Container</h2>
+  <p>An <code>.omc</code> file MUST be a valid ZIP archive in which every entry is stored uncompressed (STORE, method 0). Page images are already compressed, so storing them costs almost nothing, and once a reader has read the central directory it can fetch any entry with one small read of that entry's local file header (whose name and extra field determine where the data starts) followed by one contiguous read of exactly the recorded size. No decompression and no scanning of other entries is needed.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Path</th><th>Required</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td><code>mimetype</code></td><td>yes</td><td>Contains exactly the ASCII bytes <code>application/vnd.open-manga-chapter+zip</code> (no newline). Writers MUST make it the first entry, uncompressed, with no extra field, so its content starts at byte offset 38 and the file type can be sniffed. Readers find it through the central directory and SHOULD tolerate (and MAY warn about) a <code>mimetype</code> entry that is not first or has an extra field (§7.1).</td></tr>
+      <tr><td><code>manifest.json</code></td><td>yes</td><td>UTF-8 JSON without a byte-order mark, see §2.</td></tr>
+      <tr><td><code>covers/series_cover.webp</code></td><td>no</td><td>Referenced by <code>series.coverPath</code>.</td></tr>
+      <tr><td><code>covers/chapter_cover.webp</code></td><td>no</td><td>Referenced by <code>chapter.coverPath</code>.</td></tr>
+      <tr><td><code>pages/001.webp</code>, <code>pages/002.webp</code>, …</td><td>yes</td><td>One image per page. Writers SHOULD use this naming (zero-padded to at least three digits, numbered from 1 in reading order), but <code>pages[].imagePath</code> is authoritative (§2.4).</td></tr>
+      <tr><td><code>fonts/&lt;id&gt;.woff2</code> / <code>.ttf</code> / <code>.otf</code></td><td>no</td><td>Embedded fonts referenced by <code>fonts[].filePath</code>.</td></tr>
+      <tr><td><code>patches/NNN_MMM.webp</code></td><td>no</td><td>Inpainted background patches referenced by <code>bubbles[].patchPath</code> (page NNN, patch MMM).</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Entry names.</strong> Every entry name, and every path the manifest references, MUST consist of one or more segments of the ASCII characters <code>A–Z a–z 0–9 . _ -</code>, separated by single <code>/</code>, with no segment equal to <code>.</code> or <code>..</code>, no leading or trailing <code>/</code>, and at most 255 bytes in total. Two entries MUST NOT have names that are equal when compared ASCII case-insensitively. Directory entries (names ending in <code>/</code>) MAY be present and carry no meaning. §8 lists what readers do with archives that break these rules.</p>
+  <p><strong>Images.</strong> Page, cover and patch images MUST be still images in WebP, PNG or JPEG (baseline or progressive), identified by their content, not their extension. They SHOULD be WebP. PNG or JPEG lets a writer target readers whose platforms cannot decode WebP, such as older E-Ink devices. Animated images (animated WebP, APNG) MUST NOT be used; readers MAY reject them or show only the first frame. Grayscale scans SHOULD be encoded from 8-bit luma (the <code>grayscale</code> flag tells E-Ink readers they can skip colour processing).</p>
+</section>
+
+<section id="manifest" data-n="2">
+  <h2><span class="n">2</span> manifest.json</h2>
+  <div class="codebox"><button class="copy" type="button" data-copy="mf">Copy</button><pre><code id="mf" data-lang="jsonc">{
+  "specVersion": "1.0.0",
+  "series": {
+    "id": "lanterns-of-the-night-ward",   // stable, URL-safe; shared by every chapter
+    "title": "Lanterns of the Night Ward",
+    "originalTitle": "夜回りの灯",
+    "author": "…", "artist": "…", "publisher": "…",
+    "genres": ["supernatural", "folklore"],
+    "synopsis": "…",
+    "readingDirection": "rtl",            // "rtl" | "ltr"
+    "coverPath": "covers/series_cover.webp" // or null
+  },
+  "chapter": {
+    "number": 1,                          // fractional allowed (10.5)
+    "volume": 1,                          // or null
+    "title": "The Lanterns Light Themselves",
+    "releaseDate": "2026-12-02",          // ISO-8601 date or ""
+    "coverPath": "covers/chapter_cover.webp",
+    "defaultLanguage": "en",              // MUST appear in availableLanguages
+    "availableLanguages": ["en", "pt-BR", "zh-Hans", "fr"],  // BCP 47 tags of the typeset tracks (§2.3)
+    "sourceLanguage": "ja",               // OPTIONAL: language of the original lettering (§2.2)
+    "spreadStart": "alone"                // OPTIONAL: "alone" (default) | "paired" (§2.4)
+  },
+  "fonts": [
+    {
+      "id": "anime-ace",
+      "name": "Anime Ace",
+      "role": "dialogue",                 // "general" | "dialogue" | "thought" | "narration" | "shout" | "sfx"
+      "langCodes": ["en", "pt", "fr"],    // empty = any language; "pt" covers "pt-BR" (§5.2)
+      "filePath": "fonts/anime-ace.woff2",
+      "format": "woff2"                   // "ttf" | "otf" | "woff2"
+    }
+  ],
+  "pages": [
+    {
+      "index": 1,                         // 1-based position in pages[] (§2.4)
+      "imagePath": "pages/001.webp",      // authoritative; WebP, PNG or JPEG (§1)
+      "width": 1200, "height": 1700,      // defines image space; normally the image's pixel size (§3)
+      "isSpread": false,                  // a double page stored as one image
+      "grayscale": true,
+      "bubbles": [
+        {
+          "id": "p1-senpai",
+          "order": 2,                     // 1-based reading order within the page
+          "role": "dialogue",             // "dialogue" | "thought" | "narration" | "shout" | "sfx"
+          "shape": "ellipse",             // "ellipse" | "rect" | "polygon"
+          "x": 652, "y": 643, "w": 182, "h": 316,   // mask box in page pixels (§3)
+          "fillColor": "#FFFFFF",         // #RRGGBB or #RRGGBBAA
+          "fontId": null,                 // fonts[].id or null for the reader default
+          "fontSize": 27,                 // em size in page pixels; the largest size layout may use (§5)
+          "align": "center",              // "left" | "center" | "right"
+          "translations": { "en": "Senpai... is it really here?", "pt-BR": "Senpai... é mesmo aqui?" },
+
+          // ---- OPTIONAL members ----
+          "sourceText": "先輩…本当にここですか？", // the original lettering (§2.2)
+          "notes": { "en": "Senpai (先輩): honorific for an upperclassman…" },
+          "feather": 2,                   // soft mask edge in page pixels
+          "points": [[652, 700], [834, 643], [800, 959]], // shape "polygon": outline in page pixels (§3)
+          "maskMode": "fill",             // "fill" (default) | "patch" | "none"
+          "patchPath": "patches/001_001.webp", // maskMode "patch": image covering the x/y/w/h box
+          "rotation": -8,                 // text rotation in degrees, clockwise
+          "stroke": { "color": "#FFFFFF", "width": 4 }, // text outline, page pixels
+          "fontIds": { "ja": "kosugi" },  // per-language font override of fontId
+          "review": { "pt": "draft" },    // per-language workflow: "draft" | "translated" | "proofread"
+          "writingMode": "auto",          // "auto" (default) | "horizontal" | "vertical" (§5.4)
+          "textColor": "#000000",         // #RRGGBB; absent = black or white by contrast (§5.2)
+          "textBox": { "x": 140, "y": 280, "w": 260, "h": 140 } // text area in image pixels (§5.1)
+        }
+      ]
+    }
+  ],
+  "styles": [                             // OPTIONAL: named lettering presets used by editors
+    { "id": "shout", "name": "Shout", "role": "shout", "fontId": null, "fontSize": 40,
+      "align": "center", "fillColor": "#FFFFFF", "stroke": { "color": "#FFFFFF", "width": 3 } }
+  ],
+  "requires": ["polygon", "stroke"],      // OPTIONAL: features needed to render correctly (§7.3)
+  "credits": [                            // OPTIONAL: who made this chapter (§6)
+    { "role": "translator", "name": "Example Translator", "language": "en" },
+    { "role": "letterer", "name": "Example Letterer", "language": "en" },
+    { "role": "cleaner", "name": "Example Cleaner", "language": null }
+  ],
+  "rights": {                             // OPTIONAL: ownership and licences (§6)
+    "artwork": { "holder": "© 2026 Studio Sample", "license": null },
+    "translations": {
+      "en": { "holder": "Example Scans", "license": "CC-BY-NC-4.0" }
+    }
+  }
+}</code></pre></div>
+  <p>Object keys MUST be unique within each JSON object. The <code>//</code> comments above are explanation only; a manifest is plain JSON and contains none.</p>
+  <ul>
+    <li>A bubble with <code>shape: "polygon"</code> has at least three <code>points</code>.</li>
+    <li><code>review[L]</code> marks machine or unreviewed text (<code>draft</code>) and checked text (<code>proofread</code>). Absent means <code>translated</code>.</li>
+    <li><code>styles[]</code> stores named lettering presets for editors; readers ignore it.</li>
+  </ul>
+
+  <h3 id="rich-text"><span class="n">2.1</span>Rich text</h3>
+  <p>Translations and source text MAY use a minimal markup, read left to right:</p>
+  <ul>
+    <li><code>\*</code> is a literal asterisk and <code>\\</code> a literal backslash; <code>\{</code>, <code>\}</code> and <code>\|</code> are literal braces and a literal vertical bar. A backslash before any other character is itself literal.</li>
+    <li>Every other run of asterisks is read in groups of at most three: <code>*</code> toggles italic, <code>**</code> toggles bold, <code>***</code> toggles both. So <code>**bold**</code>, <code>*italic*</code> and <code>***bold italic***</code> work as expected; a run that is never closed lasts to the end of the text. Writers SHOULD escape every asterisk that is not markup.</li>
+    <li><strong>Ruby</strong> (furigana): <code>{base|reading}</code> attaches a reading to the base text, as in <code>{漢字|かんじ}</code>. With one reading per base character (§5: a code point with its combining marks), separated by <code>|</code>, each character carries its own reading (mono ruby): <code>{漢字|かん|じ}</code>. Otherwise the readings are joined into one reading for the whole base (group ruby). A <code>{</code> starts ruby only when it is followed, on the same line, by a non-empty base, <code>|</code>, readings that are all non-empty, and a closing <code>}</code>, with no unescaped <code>{</code> in between. Any other <code>{</code>, <code>}</code> or <code>|</code> is literal, so writers need to escape them only where they would form a group. Inside a group, <code>*</code> is literal and escapes apply; the group takes the bold and italic state around it. Layout is defined in §5.6.</li>
+    <li><strong>Line breaks:</strong> U+000A (line feed) is a hard line break. Writers MUST NOT store U+000D; readers SHOULD treat U+000D U+000A, and a lone U+000D, as U+000A. There are no soft breaks or break hints in the text: all other breaking follows §5.3.</li>
+  </ul>
+  <p>Readers that do not support markup SHOULD drop the markers and unescape; readers that do not support ruby SHOULD draw the base and drop the reading. No other markup exists: text MUST NOT be interpreted as HTML or any other language (§8.4). Structured text runs are not part of 1.x.</p>
+  <p class="nn"><b>Non-normative:</b> ruby serves readers who are learning Japanese (or Chinese), and re-lettered Japanese tracks for young readers. In <code>sourceText</code> it gives the reading of the original line, which readers can show on demand (§2.2) or letter in the learner view (§4.1).</p>
+
+  <h3 id="source-text"><span class="n">2.2</span>Source language and source text</h3>
+  <p>Both members are optional.</p>
+  <ul>
+    <li><code>chapter.sourceLanguage</code> is the BCP 47 tag of the lettering in the original artwork.</li>
+    <li><code>bubble.sourceText</code> is a transcription of that bubble's original lettering, in the source language. It is plain text; U+000A separates lines and the markup of §2.1 MAY be used.</li>
+  </ul>
+  <p>Source text is data, not a track: the original lettering is already part of the page image, so readers MUST NOT draw <code>sourceText</code> as part of any language track. Readers MAY expose it in other ways, for example to show the original line on demand, for accessibility, or in a learner view (§4.1). Editors use it as the input for translation, and archives keep it for search and research.</p>
+  <p><code>availableLanguages</code> lists only tracks with typeset text, so the source language does not need to appear there. A file that does contain a typeset track in the source language (for example re-lettered raws) stores it in <code>translations</code> like any other track.</p>
+
+  <h3 id="language-tags"><span class="n">2.3</span>Language tags</h3>
+  <p>Every language code (<code>defaultLanguage</code>, <code>availableLanguages</code>, <code>sourceLanguage</code>, keys of <code>translations</code>, <code>notes</code>, <code>review</code>, <code>fontIds</code> and <code>rights.translations</code>, <code>langCodes</code>, <code>credits[].language</code>) is a BCP 47 tag. Tags SHOULD include a script subtag where a language is written in more than one script (<code>zh-Hans</code>, <code>zh-Hant</code>, <code>sr-Latn</code>) and a region subtag where readers of different regions expect different text (<code>pt-BR</code>, <code>pt-PT</code>, <code>es-419</code>). Tags are compared ASCII case-insensitively and SHOULD be written in their canonical case (<code>zh-Hant</code>, <code>pt-BR</code>). A track is selected by its exact tag; readers MUST NOT treat <code>pt-BR</code> text as <code>pt-PT</code> (§4). Only font matching (§5.2) uses the primary subtag.</p>
+
+  <h3 id="pages-spreads"><span class="n">2.4</span>Pages and spreads</h3>
+  <p><code>pages</code> is in reading order. <code>index</code> is the page's 1-based position in that array; readers MUST use the array order, not <code>index</code> or file names, to order pages. <code>imagePath</code> is the only link to the page's image.</p>
+  <p><code>isSpread: true</code> marks a double page stored as one image. In a two-page view, a reader shows a spread page alone, and pairs the remaining pages in order. The first page is shown alone when <code>chapter.spreadStart</code> is <code>alone</code> or absent (the usual case: a cover or single opening page), and paired with the second when it is <code>paired</code>. <code>readingDirection</code> decides the order within a pair: with <code>rtl</code> the earlier page of the pair is on the right and the later page on the left; with <code>ltr</code> the earlier page is on the left.</p>
+</section>
+
+<section id="coordinates" data-n="3">
+  <h2><span class="n">3</span> Coordinate system</h2>
+  <p>All geometry in a page — <code>x</code>, <code>y</code>, <code>w</code>, <code>h</code>, <code>points</code>, <code>fontSize</code>, <code>stroke.width</code> and <code>feather</code> — is expressed in that page's <em>image space</em>:</p>
+  <ol>
+    <li>The origin is the top-left corner of the top-left pixel of the page image as stored in the archive. x grows to the right and y grows downwards. One unit is one pixel of that stored image. Values MAY be fractional and MAY lie outside the page.</li>
+    <li><code>page.width</code> and <code>page.height</code> define the page's image space, and writers SHOULD set them to the pixel size of the stored image. Tools MAY later replace the image with a resized copy (for example downscaled for an E-Ink device) without touching the manifest. A reader MUST therefore map image space onto the stored image by scaling x by <code>imageWidth / width</code> and y by <code>imageHeight / height</code>, and MAY warn when the two aspect ratios differ by more than 1 %.</li>
+    <li><code>points</code> are absolute coordinates in image space, not offsets from the bubble's box. For a polygon, <code>x</code>/<code>y</code>/<code>w</code>/<code>h</code> MUST be the bounding box of <code>points</code>.</li>
+    <li><code>rotation</code> turns the laid-out text clockwise, in this y-down space, about the centre of the text box (§5.1).</li>
+    <li>A patch image is stretched to exactly cover the <code>x</code>/<code>y</code>/<code>w</code>/<code>h</code> box, whatever its own pixel size. Its pixel size need not match <code>w</code>/<code>h</code>, so a tool that resizes page images (item 2) MAY leave patches untouched or resize them by the same factor; either way they still cover the box.</li>
+    <li>Each page has its own image space. A page with <code>isSpread: true</code> is one image and one space. When a reader shows two separate pages side by side, it composes each page in its own space (§4) and only then places the results next to each other.</li>
+    <li>Display transformations come last. A reader first composes the page — image, masks and text — in image space, then applies any display transformation to the composed result: scaling or downsampling, rotation, cropping or trimming for a screen, panning, zooming, spread placement. Geometry never refers to a transformed image, and readers MUST NOT store transformed geometry back into a manifest. A reader that displays the page at a scale <var>s</var> draws text at an em size of <code>fontSize × s</code> (after §5.5 fitting).</li>
+  </ol>
+</section>
+
+<section id="rendering" data-n="4">
+  <h2><span class="n">4</span> Rendering model</h2>
+  <p>A reader shows one language track at a time: one of <code>chapter.availableLanguages</code>, or <em>raw</em>. The raw track MUST always be available; it is the page images alone, with no masks and no text.</p>
+  <p>For a language track <var>L</var>, a bubble is <em>translated in L</em> if <code>translations[L]</code> exists and contains at least one character that is not white space. For each page the reader:</p>
+  <ol>
+    <li>Draws the page image.</li>
+    <li>For every bubble translated in <var>L</var>, in ascending <code>order</code>, covers the mask — the ellipse inscribed in, or the rectangle equal to, the <code>x</code>/<code>y</code>/<code>w</code>/<code>h</code> box, or the polygon through <code>points</code> — according to <code>maskMode</code>: <code>fill</code> paints it with <code>fillColor</code> (optionally blurred by <code>feather</code>), <code>patch</code> draws the <code>patchPath</code> image (§3 item 5) clipped to the mask, <code>none</code> leaves the art untouched (lettering over art, sound effects). A reader that cannot load the patch image falls back to <code>fill</code>.</li>
+    <li>For every bubble translated in <var>L</var>, lays out and draws <code>translations[L]</code> as specified in §5.</li>
+    <li>MAY show a marker for bubbles whose <code>notes[L]</code> is not empty, revealing the note on demand.</li>
+  </ol>
+  <p><strong>Missing translations.</strong> A bubble that is not translated in <var>L</var> MUST be left exactly as the page image shows it: no mask, no text. Readers MUST NOT silently substitute text from another language — not <code>defaultLanguage</code>, not the source language — because choosing a language must mean seeing that language. Readers MAY mark untranslated bubbles, and MAY offer a fallback order only as an explicit user setting that visibly labels substituted text. Notes follow the same rule: only <code>notes[L]</code> is shown for track <var>L</var>. <code>sourceText</code> is never drawn in a track (§2.2).</p>
+  <p>Bubbles whose <code>review[L]</code> is <code>draft</code> are rendered normally; readers MAY flag or hide them.</p>
+  <p>Readers MUST honour <code>readingDirection</code> for page turns and spread pairing, and SHOULD honour <code>spreadStart</code> (§2.4).</p>
+
+  <h3 id="learner-view"><span class="n">4.1</span>Learner view</h3>
+  <p>Readers MAY offer a learner view for people learning the source language: the original text, typeset back into the balloons. It is not a language track and is not listed in <code>availableLanguages</code>; readers MUST present it as distinct from the tracks, so that it is never mistaken for a translation. In the learner view the reader:</p>
+  <ol>
+    <li>Masks and letters every bubble whose <code>sourceText</code> contains at least one character that is not white space, exactly as for a translated bubble (§4 steps 1 to 3, §5), with <code>sourceText</code> as the text and <code>chapter.sourceLanguage</code> as the language for layout (<code>und</code> when absent). Other bubbles are left as the page image shows them.</li>
+    <li>Shows no translator notes.</li>
+    <li>MAY add readings (§2.1 ruby) to words that have none, for example from a dictionary. Readings written in <code>sourceText</code> MUST be kept as written. Readers SHOULD tell the user when readings were added automatically, because they can be wrong (names especially).</li>
+    <li>MAY hide some or all readings (§5.6 rule 6), for example those of kanji the user knows.</li>
+  </ol>
+  <p class="nn"><b>Non-normative:</b> authors who want correct readings, for names or unusual words, write them in <code>sourceText</code>.</p>
+</section>
+
+<section id="text-layout" data-n="5">
+  <h2><span class="n">5</span> Text layout profile</h2>
+  <p>This section defines how a bubble's text is fitted, broken and placed, so that independent readers produce the same lines, sizes and positions. A reader conforms to this profile if, given the same font advance widths, it produces the same result as the steps below. The reference implementation is <code>layoutBubbleText</code> in <code>textLayout.ts</code>.</p>
+  <p><strong>Characters.</strong> Here and in §2.1, a character is a Unicode code point together with the combining marks (general category M, which includes variation selectors) that follow it. A code point outside the Basic Multilingual Plane, such as 𠮟 (U+20B9F), is one character, never two UTF-16 code units; an ideographic variation sequence such as 葛 followed by U+E0100 is one character. No break falls inside a character, and vertical layout gives each character one cell.</p>
+  <p class="nn"><b>Non-normative:</b> glyph shapes, hinting, antialiasing and the exact advances of fallback fonts are left to the platform, so pixels can differ slightly between systems. Writers that need identical results everywhere SHOULD embed the fonts they use.</p>
+
+  <h3 id="text-box"><span class="n">5.1</span>Text box</h3>
+  <p>Text is laid out inside the bubble's text box. If the bubble has <code>textBox</code>, an object with finite numbers <code>x</code>, <code>y</code>, <code>w</code> and <code>h</code> in image space where <code>w</code> and <code>h</code> are greater than 0, that rectangle is the text box (§3 item 4 then rotates the text about its centre). It need not lie inside the bounding box. Otherwise:</p>
+  <ul>
+    <li><code>ellipse</code> and <code>polygon</code>: the <code>x</code>/<code>y</code>/<code>w</code>/<code>h</code> box inset by 0.146 × <code>w</code> on the left and right and 0.146 × <code>h</code> on the top and bottom (the largest rectangle inscribed in the ellipse).</li>
+    <li><code>rect</code>: the box inset by min(0.06 × <code>w</code>, 24) horizontally and min(0.06 × <code>h</code>, 24) vertically.</li>
+  </ul>
+  <p>Width and height are at least 4 pixels.</p>
+  <p>Writers SHOULD set <code>textBox</code> on polygon bubbles whose outline is not close to an ellipse, for example a rectangle inside the outline: the inset box of an irregular polygon can reach outside it.</p>
+  <p class="nn"><b>Non-normative:</b> the reference editor stores a large axis-aligned rectangle found inside the outline, with a margin of 4% of its shorter side.</p>
+
+  <h3 id="font-style"><span class="n">5.2</span>Font and style</h3>
+  <ul>
+    <li><strong>Font:</strong> the first of these that names an entry of <code>fonts[]</code>: <code>fontIds[L]</code>; <code>fontId</code>; the first font whose <code>role</code> equals the bubble's role and that covers <var>L</var>; the first font whose <code>role</code> is <code>general</code> and that covers <var>L</var>. A font covers <var>L</var> when its <code>langCodes</code> is empty, contains <var>L</var>, or contains <var>L</var>'s primary subtag (<code>pt</code> covers <code>pt-BR</code>). If none applies, or the font fails to load, the reader uses a system font suitable for <var>L</var>. Glyphs missing from the chosen font fall back the same way.</li>
+    <li><strong>Font licensing:</strong> writers SHOULD embed only fonts whose licence allows embedding in documents (for OpenType fonts, <code>OS/2.fsType</code> must not be "restricted license"), and MAY subset fonts to the glyphs used. Readers use embedded fonts only for this document (§8.4).</li>
+    <li><strong>Size:</strong> the em size in image pixels. <code>fontSize</code> is the largest size; §5.5 may reduce it.</li>
+    <li><strong>Role styles:</strong> weight 600, or 800 for roles <code>shout</code> and <code>sfx</code>; <code>thought</code> is italic unless <var>L</var> is Chinese, Japanese or Korean; <code>shout</code> and <code>sfx</code> text is upper-cased with the casing rules of <var>L</var>; <code>sfx</code> adds 0.04 em of letter spacing after every character. In rich text, <code>**…**</code> sets the weight to at least 800 and <code>*…*</code> toggles italic relative to the role.
+      <p class="nn"><b>Non-normative:</b> many lettering fonts ship as a single regular face. A reader picks the closest face of the resolved font for the requested weight and style; when the font has only one face, it MAY synthesise bold and italic (as web engines do) or draw the regular face. Writers that need exact bold or italic SHOULD embed those faces as separate <code>fonts[]</code> entries and select them with <code>fontId</code>/<code>fontIds</code>.</p></li>
+    <li><strong>Colour:</strong> <code>textColor</code> if present. Otherwise black (<code>#000000</code>) if the relative luminance (WCAG 2) of <code>fillColor</code> is greater than 0.4, and white (<code>#FFFFFF</code>) if not. This applies to every <code>maskMode</code>. Readers that can only show black and white (E-Ink modes) MAY replace the colour with black or white by the same luminance rule.</li>
+    <li><strong>Outline:</strong> if <code>stroke.width</code> &gt; 0, an outline of <code>stroke.color</code> is drawn behind the glyphs so that <code>stroke.width</code> pixels are visible outside each glyph's edge (a stroke of twice the width, centred on the outline, painted before the fill).</li>
+    <li><strong>Metrics:</strong> widths are the font's advance widths at the em size, plus letter spacing. Kerning MAY be applied. Glyphs are positioned by the centre of their em box.</li>
+  </ul>
+
+  <h3 id="horizontal"><span class="n">5.3</span>Horizontal layout</h3>
+  <ol>
+    <li><strong>Break opportunities.</strong> A line break MUST occur at every U+000A. For Chinese, Japanese and Korean (<code>ja</code>, <code>zh</code>, <code>ko</code>, by primary subtag), a break MAY occur between any two characters; for other languages only at white space. Readers MUST NOT hyphenate, justify, or break at any other point, except as in step 3. Writers control breaks with U+000A and spaces.</li>
+    <li><strong>Greedy filling.</strong> Tokens (words and white-space runs, or single characters for CJK) are added to the current line while its width stays within the text-box width (a tolerance of 0.5 px is allowed). The next token that does not fit starts a new line. White space at the start or end of a line is dropped.</li>
+    <li><strong>Long words.</strong> A word wider than the text box on its own is split between characters, at the last character that fits.</li>
+    <li><strong>Line-start rule (CJK).</strong> In break-anywhere languages, a character from the set below MUST NOT start a line. It stays at the end of the previous line instead and may extend past the box edge by that one glyph ("hanging"):<br><span class="chars">、。，．・：；？！‼⁇⁈⁉）〕］｝〉》」』】〙〗〟’”｠»ゝゞーァィゥェォッャュョヮヵヶぁぃぅぇぉっゃゅょゎゕゖㇰㇱㇲㇳㇴㇵㇶㇷㇸㇹㇺㇻㇼㇽㇾㇿ々〻‐゠–〜～…‥,.!?:;)]}</span></li>
+    <li><strong>Line height</strong> is 1.18 × the em size. The block of <var>n</var> lines is <var>n</var> × 1.18 × size high and centred vertically in the text box.</li>
+    <li><strong>Alignment:</strong> each line is placed flush left, centred, or flush right in the text box according to <code>align</code>.</li>
+  </ol>
+
+  <h3 id="vertical"><span class="n">5.4</span>Vertical layout</h3>
+  <p>A bubble uses vertical layout (<code>vertical-rl</code>) when <code>writingMode</code> is <code>vertical</code>; or when it is <code>auto</code> or absent, the primary subtag of <var>L</var> is <code>ja</code> or <code>zh</code>, and <code>h</code> &gt; 1.15 × <code>w</code>. Korean is never vertical in <code>auto</code> mode. <code>writingMode: "horizontal"</code> always forces horizontal layout.</p>
+  <ol>
+    <li>Every character is a cell; columns run top to bottom and are placed right to left.</li>
+    <li><strong>Upright cells:</strong> characters at U+2E80 and above, and white space, are drawn upright and advance by 1 em. <strong>Sideways cells:</strong> all other characters (Latin letters, digits, most symbols) are rotated 90° clockwise and advance by their horizontal advance width.</li>
+    <li><strong>Rotated punctuation:</strong> these characters are drawn rotated 90° clockwise, centred in the cell, and advance by 1 em: <span class="chars">ー－～〜…‥—―（）「」『』【】〔〕〈〉《》［］｛｝〘〙〖〗</span></li>
+    <li><strong>Raised punctuation:</strong> <span class="chars">、。，．</span> are drawn upright, shifted by +0.5 em horizontally and −0.5 em vertically, so they sit in the upper right of their cell.</li>
+    <li><strong>Tate-chu-yoko:</strong> a run of one or two ASCII digits not adjacent to another digit, and the pairs <code>!!</code> <code>!?</code> <code>?!</code> <code>??</code> not adjacent to another <code>!</code> or <code>?</code>, form one upright cell that advances 1 em. Its characters are set horizontally, centred in the cell, and compressed horizontally to 1 em if wider. Longer runs of digits are sideways (step 2).</li>
+    <li><strong>Column breaks</strong> follow §5.3 steps 1 and 4, with "line" read as "column": every cell is a break opportunity, U+000A forces a new column, and line-start characters hang at the bottom of the previous column.</li>
+    <li><strong>Column pitch</strong> is 1.35 × the em size. The block of columns is centred horizontally in the text box. Each column is aligned top (<code>left</code>), centred (<code>center</code>) or bottom (<code>right</code>).</li>
+  </ol>
+
+  <h3 id="fitting"><span class="n">5.5</span>Fitting and overflow</h3>
+  <p>The reader tries the sizes <code>s(k) = max(6, fontSize × 0.93^k)</code> for <var>k</var> = 0, 1, 2, … and uses the first that fits: in horizontal layout the block height is at most the text-box height plus 1 px and no word had to be split (§5.3 step 3), so text shrinks before a word is broken; in vertical layout the block width is at most the text-box width plus 1 px. If no size fits, the text is drawn at 6 px with the same placement rules. It MAY extend past the text box and MUST NOT be hidden or truncated. Editors SHOULD warn about overflowing text. Ruby readings shrink with the base text.</p>
+
+  <h3 id="ruby"><span class="n">5.6</span>Ruby</h3>
+  <p>Ruby (§2.1) is laid out as follows. <var>S</var> is the em size after fitting (§5.5).</p>
+  <ol>
+    <li><strong>Size and style.</strong> Readings use the base text's font, weight, slant, colour, outline and role casing, at an em size of 0.5 × <var>S</var>.</li>
+    <li><strong>Units.</strong> A group ruby is one unit; with mono ruby, each base character and its reading is a unit. A unit is never split. In break-anywhere languages (§5.3 step 1) a break MAY occur between units; in other languages a unit belongs to the word around it and breaks occur only at white space. The line-start rule (§5.3 step 4) applies to a unit's first base character.</li>
+    <li><strong>Advance.</strong> A unit advances by the larger of its base advance and its reading advance. In horizontal layout the reading advance is its advance width at 0.5 × <var>S</var> plus letter spacing; in vertical layout it is 0.5 × <var>S</var> per reading character. The base and the reading are each centred along the unit.</li>
+    <li><strong>Horizontal layout.</strong> When the text has at least one unit, the line height of §5.3 step 5 is 1.68 × <var>S</var> for every line. Each line's base glyphs are centred 0.25 × <var>S</var> below the middle of the line, and the reading is centred 0.75 × <var>S</var> above the base's centre.</li>
+    <li><strong>Vertical layout.</strong> When the text has at least one unit, the column pitch of §5.4 step 7 is 1.85 × <var>S</var>. Each column's base glyphs are centred 0.25 × <var>S</var> left of the middle of the column, and the reading runs top to bottom, centred 0.75 × <var>S</var> right of the base's centre. Base characters in a unit follow §5.4 steps 2 to 4 (no tate-chu-yoko). Reading characters are upright, except those of §5.4 step 3, which are rotated.</li>
+    <li><strong>Hiding ruby.</strong> Readers MAY let the user hide readings, for example so that language learners can practise: all of them, or only some units (such as those whose kanji the user knows). A unit whose reading is hidden is laid out as if it had no reading.</li>
+  </ol>
+</section>
+
+<section id="credits" data-n="6">
+  <h2><span class="n">6</span> Credits and rights</h2>
+  <p>Both members are optional.</p>
+  <p><code>credits</code> lists the people and groups who made this chapter:</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Member</th><th>Type</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><code>role</code></td><td>string</td><td>One of <code>author</code>, <code>artist</code>, <code>translator</code>, <code>proofreader</code>, <code>editor</code>, <code>letterer</code>, <code>typesetter</code>, <code>cleaner</code>, <code>redrawer</code>, <code>qualityChecker</code>, <code>publisher</code>, <code>other</code>. Readers MUST treat an unknown role as <code>other</code>.</td></tr>
+      <tr><td><code>name</code></td><td>string</td><td>Person or group, as they wish to be credited.</td></tr>
+      <tr><td><code>language</code></td><td>string or null</td><td>The language track the work applies to (a BCP 47 tag). <code>null</code> or absent means the whole chapter.</td></tr>
+    </tbody>
+  </table></div>
+  <p>The series' primary creators stay in <code>series.author</code> and <code>series.artist</code>; <code>credits</code> adds everyone else, and MAY repeat them.</p>
+  <p><code>rights</code> records ownership and licensing:</p>
+  <ul>
+    <li><code>artwork</code>: the scans and original lettering.</li>
+    <li><code>translations</code>: one entry per language track.</li>
+  </ul>
+  <p>Each entry has <code>holder</code> (free text, e.g. "© 2026 Example Scans") and <code>license</code>: an SPDX licence identifier or expression such as <code>CC-BY-NC-4.0</code>, or short free text. A null or absent licence means none stated; it grants nothing.</p>
+  <p>Readers SHOULD make the credits and rights that apply to the selected track available to the user, for example in a chapter information view. Both are plain text (§8.4).</p>
+</section>
+
+<section id="validation" data-n="7">
+  <h2><span class="n">7</span> Validation and compatibility</h2>
+  <h3 id="validation-rules"><span class="n">7.1</span>Validation</h3>
+  <p>Readers MUST reject archives whose <code>mimetype</code> is missing or wrong, whose <code>manifest.json</code> does not parse, whose <code>specVersion</code> major version is not 1, whose pages reference missing images, or that break a MUST in §8. Readers SHOULD tolerate (and MAY warn about) a missing cover or font, duplicate bubble ids, unknown <code>fontId</code>s, bubbles extending past the page edge, and a <code>mimetype</code> entry that is not first or has an extra field (a writer error, see §1).</p>
+  <h3 id="forward-compat"><span class="n">7.2</span>Forward compatibility</h3>
+  <p>Unknown JSON members MUST be ignored, and editors SHOULD preserve them when re-saving. Minor versions (1.x) only add optional members or enum values, so every 1.x file is a valid file of every later 1.y. Readers SHOULD treat an unknown <code>shape</code> as <code>ellipse</code>, an unknown <code>maskMode</code> as <code>fill</code>, an unknown <code>writingMode</code> as <code>auto</code>, and an unknown credit role as <code>other</code>.</p>
+  <h3 id="requires"><span class="n">7.3</span>Required features</h3>
+  <p><code>requires</code> lists optional features that change how the chapter looks, so a reader that lacks one can say so instead of silently drawing the chapter wrong. Defined names:</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Name</th><th>Used when</th></tr></thead>
+    <tbody>
+      <tr><td><code>polygon</code></td><td>a bubble has <code>shape: "polygon"</code></td></tr>
+      <tr><td><code>patch</code></td><td>a bubble has <code>maskMode: "patch"</code></td></tr>
+      <tr><td><code>rotation</code></td><td>a bubble has a non-zero <code>rotation</code></td></tr>
+      <tr><td><code>stroke</code></td><td>a bubble has a <code>stroke</code> wider than 0</td></tr>
+      <tr><td><code>fontIds</code></td><td>a bubble has per-language <code>fontIds</code></td></tr>
+      <tr><td><code>textColor</code></td><td>a bubble has <code>textColor</code></td></tr>
+      <tr><td><code>writingMode</code></td><td>a bubble has <code>writingMode</code> other than <code>auto</code></td></tr>
+      <tr><td><code>richText</code></td><td>a translation uses the markup of §2.1</td></tr>
+      <tr><td><code>textBox</code></td><td>a bubble has <code>textBox</code></td></tr>
+      <tr><td><code>ruby</code></td><td>a translation uses ruby (§2.1)</td></tr>
+    </tbody>
+  </table></div>
+  <p>These names describe the language tracks. <code>sourceText</code> is not a track (§2.2), so markup or ruby used only in <code>sourceText</code> does not add <code>richText</code> or <code>ruby</code>: a reader that offers the learner view (§4.1) supports both.</p>
+  <p>Writers SHOULD list every feature from this table that the file uses, and MUST NOT list names they do not use. Readers MUST still open a file that lists a feature they do not support or a name they do not know, and SHOULD tell the user the chapter may not display as intended. Later minor versions MAY define more names.</p>
+</section>
+
+<section id="security" data-n="8">
+  <h2><span class="n">8</span> Security and resource limits</h2>
+  <p>An <code>.omc</code> file is untrusted input: it can come from anywhere and contains images, fonts and text that readers decode. Readers MUST apply the rules below before decoding any content.</p>
+  <h3 id="limits"><span class="n">8.1</span>Resource limits</h3>
+  <p>Readers MUST accept every file within these limits, and MAY reject files that exceed them. Writers MUST stay within them.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Item</th><th>Limit</th></tr></thead>
+    <tbody>
+      <tr><td>Archive file size</td><td>2 GiB</td></tr>
+      <tr><td>Number of archive entries</td><td>10,000</td></tr>
+      <tr><td>Size of any single entry</td><td>256 MiB</td></tr>
+      <tr><td><code>manifest.json</code></td><td>16 MiB</td></tr>
+      <tr><td>Pages</td><td>2,000</td></tr>
+      <tr><td>Bubbles per page</td><td>1,000</td></tr>
+      <tr><td>Image (page, cover, patch)</td><td>16,384 px on each side and 100 megapixels</td></tr>
+      <tr><td>Font file</td><td>32 MiB</td></tr>
+      <tr><td>JSON nesting depth</td><td>64 levels</td></tr>
+    </tbody>
+  </table></div>
+  <p>Readers MUST read image dimensions from the image header and enforce the image limit before decoding pixels, since a small file can describe an enormous bitmap.</p>
+  <h3 id="archive-structure"><span class="n">8.2</span>Archive structure</h3>
+  <p>Readers MUST reject an archive that:</p>
+  <ul>
+    <li>contains an entry whose name breaks the entry-name rules in §1, or two entries whose names are equal ASCII case-insensitively;</li>
+    <li>contains an entry that is compressed (compression method other than STORE), whose compressed and uncompressed sizes differ, or that is encrypted;</li>
+    <li>contains an entry marked as a symbolic link (Unix file type <code>S_IFLNK</code> in the external attributes);</li>
+    <li>contains an entry whose local file header names a different file than its central directory record, or whose general-purpose flags set bit 0 (encryption) or bit 3 (data descriptor). Writers MUST write sizes and CRC in the local header and MUST NOT use data descriptors.</li>
+  </ul>
+  <p>Together with §7.1 and §8.1, this list is the complete set of rules that make a reader reject a file; the placement of <code>mimetype</code> is not one of them.</p>
+  <p>Readers MUST locate entries through the central directory, MUST bound every read by the size recorded there, and MUST check that exactly that many bytes were read. Writers MUST NOT use ZIP64 extensions (the limits in §8.1 make them unnecessary); readers MAY reject archives that use them.</p>
+  <h3 id="extraction"><span class="n">8.3</span>Extraction</h3>
+  <p>Readers SHOULD read entries in place rather than extract them. A reader that does extract MUST write only into a new directory it controls, using the validated entry names, and MUST NOT follow existing symbolic links there.</p>
+  <h3 id="text-fonts"><span class="n">8.4</span>Text and fonts</h3>
+  <ul>
+    <li>Every string in the manifest is plain text. Readers MUST NOT interpret any of it as HTML, script, style sheets, or as a location to fetch; the only markup is §2.1. Readers MUST NOT load remote resources because of anything in a file.</li>
+    <li>Embedded fonts are untrusted programs for the font engine. Readers MUST check that a font's leading bytes match its format (<code>wOF2</code> for woff2; <code>0x00010000</code> or <code>true</code> for ttf; <code>OTTO</code> for otf) and drop fonts that do not match. Readers MUST load fonts only through a loader that sanitises them (for example the OpenType Sanitizer used by web engines for <code>FontFace</code>) or an equivalent, and only for rendering this document. Readers MUST NOT install embedded fonts system-wide or make them available to other documents or applications.</li>
+  </ul>
+</section>
+
+<section id="reference-tooling" data-n="9">
+  <h2><span class="n">9</span> Reference tooling</h2>
+  <div class="codebox"><button class="copy" type="button" data-copy="cli">Copy</button><pre><code id="cli" data-lang="sh">omc-cli pack &lt;input-dir&gt; &lt;output.omc&gt; [--grayscale] [--quality &lt;1-100&gt;]
+omc-cli inspect &lt;file.omc&gt;</code></pre></div>
+  <p><code>pack</code> reads page images (natural filename order), optional <code>manifest.json</code> template, <code>series_cover.*</code>, <code>chapter_cover.*</code> and <code>fonts/</code>. <code>inspect</code> prints metadata, every entry with its compression method and data offset, and validation results.</p>
+</section>
+
+<section id="changes" data-n="10">
+  <h2><span class="n">10</span> Changes</h2>
+  <h3 id="v1-0-0"><span class="n">1.0.0</span>First public release</h3>
+  <p>The container, manifest, coordinate system, rendering model with learner view, text layout profile with vertical layout and ruby, credits and rights, validation rules and security limits described above.</p>
+</section>

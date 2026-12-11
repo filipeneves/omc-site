@@ -1,0 +1,30 @@
+---
+import Base from "@/layouts/Base.astro";
+import SpecContents from "@/components/SpecContents";
+import { specHTML, specSections } from "@/lib/spec";
+
+const toc = specSections.map((s) => ({ id: s.id, n: s.n, title: s.title }));
+---
+
+<Base
+  title="Specification 1.0.0 · Open Manga Chapters"
+  description="The Open Manga Chapter (.omc) specification 1.0.0: container, manifest.json, coordinates, rendering model, text layout profile, credits, validation, security limits and reference tooling."
+  nav="spec"
+>
+  <div class="mx-auto max-w-[90rem] px-[max(3vw,14px)] pt-[var(--gutter)]">
+    <header class="panel px-5 py-7 md:px-9 md:py-9">
+      <canvas data-tone="r" data-seed="3" aria-hidden="true" class="tone-canvas"></canvas>
+      <h1 class="font-display text-[clamp(2rem,1.2rem+3vw,3.8rem)] leading-[1.05] tracking-[-0.015em] text-white">Open Manga Chapter specification</h1>
+      <p class="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-[15px] text-foreground">
+        <span>Version <b class="font-mono font-semibold">1.0.0</b></span>
+        <span>Licensed under CC BY 4.0</span>
+        <span class="font-mono text-[14px] text-mute">application/vnd.open-manga-chapter+zip</span>
+      </p>
+    </header>
+
+    <div class="mt-[var(--gutter)] grid grid-cols-[minmax(0,1fr)] gap-[var(--gutter)] lg:grid-cols-[15.5rem_minmax(0,1fr)]">
+      <SpecContents client:load items={toc} />
+      <article class="paper prose-paper px-5 py-8 sm:px-8 md:px-12 md:py-12 xl:pl-24" set:html={specHTML} />
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,108 @@
+---
+import Base from "@/layouts/Base.astro";
+import ToolingHeader from "@/components/ToolingHeader.astro";
+import Playground from "@/components/Playground";
+import { codePanel, esc } from "@/lib/highlight";
+import { API, ex1, ex2, ex3 } from "@/lib/examples";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const install = "npm install @nelen/omc-js";
+---
+
+<Base
+  title="JavaScript library · Open Manga Chapters"
+  description="@nelen/omc-js reads and writes .omc chapters, lays out lettering by the §5 profile and renders pages to a canvas, in a browser, a worker or Node. Try it on your own files in the playground."
+  nav="tooling"
+>
+  <div class="mx-auto max-w-[90rem] px-[max(3vw,14px)] pt-[var(--gutter)]">
+    <ToolingHeader
+      title="Read and write .omc from JavaScript"
+      lede="One dependency-free library that opens chapters with every check the spec asks of a reader, writes conforming archives, lays out lettering by the §5 profile and renders pages to a canvas. Browser, worker or Node."
+      current="js"
+      facts={[
+        ["Package", "@nelen/omc-js 1.0.0"],
+        ["Spec", "1.0.0"],
+        ["Size", "about 22 KB gzipped, 14 KB without the furigana tables"],
+        ["Dependencies", "none"],
+        ["Source", "github.com/filipeneves/omc-js", "https://github.com/filipeneves/omc-js"],
+      ]}
+    >
+      <div class="mt-6 inline-flex min-h-12 max-w-full items-stretch border-[1.5px] border-rule bg-[#0b0d14]">
+        <code class="flex items-center overflow-x-auto px-4 font-mono text-[14px] whitespace-nowrap text-[#dfe3f5]"><span class="mr-2 text-mute select-none" aria-hidden="true">$</span>{install}</code>
+        <button type="button" class="copy !min-h-0 border-y-0 border-r-0" data-text={install} aria-label="Copy the install command">Copy</button>
+      </div>
+    </ToolingHeader>
+
+    <section id="playground" class="mt-[var(--gutter)] scroll-mt-20" aria-label="Playground">
+      <Playground client:load />
+    </section>
+
+    <div class="mt-[var(--gutter)] grid grid-cols-[minmax(0,1fr)] gap-[var(--gutter)] lg:grid-cols-[15.5rem_minmax(0,1fr)]">
+      <nav aria-label="On this page" class="panel sticky top-[66px] hidden self-start p-2 lg:block">
+        <p class="px-3 pt-2 pb-2 font-display text-[15px] text-white">On this page</p>
+        {
+          [
+            ["use", "Use it"],
+            ["open", "Open and draw a page"],
+            ["layout", "Lay out lettering"],
+            ["write", "Write a chapter"],
+            ["api", "API"],
+          ].map(([id, t]) => (
+            <a href={`#${id}`} class="flex min-h-10 items-center border-[1.5px] border-transparent px-3 text-[14.5px] text-foreground no-underline hover:border-rule hover:tone-10">
+              {t}
+            </a>
+          ))
+        }
+      </nav>
+
+      <article class="paper prose-paper px-5 py-8 sm:px-8 md:px-12 md:py-12">
+        <h2 id="use">Use it</h2>
+        <h3 id="open">Open a chapter and draw a page</h3>
+        <Fragment set:html={codePanel(ex1, "js")} />
+        <p>
+          <code>readOmc</code> throws an <code>OmcError</code> with a stable <code>code</code> for every file the spec says a reader must reject: compressed or encrypted
+          entries, unsafe or duplicate names, symlinks, data descriptors, ZIP64, a wrong <code>mimetype</code>, a manifest that is not 1.x, missing page images, and images
+          over the size limit (read from their headers before anything is decoded). Entries are read in place, never extracted.
+        </p>
+
+        <h3 id="layout">Lay out lettering without a DOM</h3>
+        <Fragment set:html={codePanel(ex2, "js")} />
+        <p>
+          The same steps as <a href={base + "spec/#text-layout"}>§5</a>: text box, font resolution, line breaks only at spaces (anywhere in CJK, with the line-start rule), vertical
+          layout with rotated and raised punctuation and tate-chu-yoko, 7% shrink steps down to 6 px, and ruby. In a browser it measures with a canvas.
+        </p>
+
+        <h3 id="write">Write a chapter</h3>
+        <Fragment set:html={codePanel(ex3, "js")} />
+        <p>
+          The writer puts <code>mimetype</code> first with its data at byte 38, stores every entry uncompressed with CRC and sizes in the local header, fills
+          <code>requires</code> from what the tracks use, and refuses a manifest with errors or a missing file. The same input always gives the same bytes. The sample on
+          this site is made this way.
+        </p>
+
+        <h2 id="api">API</h2>
+        <div class="scroll">
+          <table class="stack">
+            <thead><tr><th>Export</th><th>What it does</th></tr></thead>
+            <tbody>
+              {
+                API.map(([a, b]) => (
+                  <tr>
+                    <td data-l="Export">
+                      <code set:html={esc(a)} />
+                    </td>
+                    <td data-l="What it does">{b}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <p class="mt-10">
+          Native libraries for Android, iPhone and iPad read and render <code>.omc</code> with the same rules and the same layout. <a href={base + "mobile/"}>See the mobile SDKs</a>.
+        </p>
+      </article>
+    </div>
+  </div>
+</Base>
