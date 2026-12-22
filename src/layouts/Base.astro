@@ -4,15 +4,15 @@ import "@/styles/global.css";
 interface Props {
   title: string;
   description: string;
-  nav: "home" | "spec" | "tooling";
+  nav: "home" | "spec" | "studio" | "reader" | "tooling";
 }
 const { title, description, nav } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const u = (p = "") => base + p;
 const items = [
   { id: "spec", label: "Spec", href: u("spec/") },
-  { id: "studio", label: "Studio", soon: true },
-  { id: "reader", label: "Reader", soon: true },
+  { id: "studio", label: "Studio", href: u("studio/") },
+  { id: "reader", label: "Reader", href: u("reader/") },
   { id: "tooling", label: "Tooling", href: u("tooling/") },
 ];
 ---
@@ -38,31 +38,18 @@ const items = [
         </a>
         <nav aria-label="Main" class="-mx-1 flex basis-full flex-nowrap items-stretch justify-between sm:basis-auto sm:justify-start">
           {
-            items.map((i) =>
-              i.soon ? (
-                <span
-                  aria-disabled="true"
-                  title="Coming soon"
-                  class="hatch mx-0.5 inline-flex min-h-11 cursor-not-allowed items-center gap-2 border-[1.5px] border-transparent px-2.5 text-[15px] font-semibold text-[#8a91b0] sm:mx-1 sm:px-4"
-                >
-                  {i.label}
-                  <small class="sr-only border border-rule bg-slate-ground px-1.5 text-[11px] leading-[18px] font-semibold tracking-[0.04em] text-mute uppercase md:not-sr-only">
-                    Soon
-                  </small>
-                </span>
-              ) : (
-                <a
-                  href={i.href}
-                  aria-current={nav === i.id ? "page" : undefined}
-                  class:list={[
-                    "mx-0.5 inline-flex min-h-11 items-center border-[1.5px] px-2.5 text-[15px] font-semibold no-underline transition-colors duration-150 sm:mx-1 sm:px-4",
-                    nav === i.id ? "cut tone-10 bg-[#1c2033] border-indigo-ink text-white" : "border-transparent text-foreground hover:border-rule hover:tone-10",
-                  ]}
-                >
-                  {i.label}
-                </a>
-              ),
-            )
+            items.map((i) => (
+              <a
+                href={i.href}
+                aria-current={nav === i.id ? "page" : undefined}
+                class:list={[
+                  "mx-0.5 inline-flex min-h-11 items-center border-[1.5px] px-2.5 text-[15px] font-semibold no-underline transition-colors duration-150 sm:mx-1 sm:px-4",
+                  nav === i.id ? "cut tone-10 bg-[#1c2033] border-indigo-ink text-white" : "border-transparent text-foreground hover:border-rule hover:tone-10",
+                ]}
+              >
+                {i.label}
+              </a>
+            ))
           }
         </nav>
       </div>
@@ -77,11 +64,13 @@ const items = [
         <div>
           <p class="font-display text-lg text-white">Open Manga Chapters</p>
           <p class="mt-2 max-w-[44ch]">
-            Specification 1.0.0, under CC BY 4.0. The JavaScript, Android and Swift libraries are 1.0.0, under the MIT licence. Studio and Reader are coming soon.
+            Specification 1.0.0, under CC BY 4.0. The JavaScript, Android and Swift libraries are 1.0.0, under the MIT licence. Studio and Reader are 1.0.0, under the MIT licence.
           </p>
         </div>
         <nav aria-label="Site" class="flex flex-col gap-1.5">
           <a class="text-foreground hover:text-white" href={u("spec/")}>Specification</a>
+          <a class="text-foreground hover:text-white" href={u("studio/")}>Download the Studio</a>
+          <a class="text-foreground hover:text-white" href={u("reader/")}>Download the Reader</a>
           <a class="text-foreground hover:text-white" href={u("tooling/")}>JavaScript library</a>
           <a class="text-foreground hover:text-white" href={u("mobile/")}>Mobile SDKs</a>
         </nav>

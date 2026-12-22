@@ -22,7 +22,7 @@ await renderPageToCanvas(file, 0, { canvas, track: "en" });`,
 
 <Base
   title="Open Manga Chapters: one chapter, every language, one file"
-  description="The .omc format packages a manga chapter: page scans, typeset translations in any number of languages, translator notes and fonts, in one archive. Read the specification 1.0.0 and use the JavaScript, Android and Swift libraries."
+  description="The .omc format packages a manga chapter: page scans, typeset translations in any number of languages, translator notes and fonts, in one archive. Read the specification 1.0.0, use the JavaScript, Android and Swift libraries, or download the Studio and Reader apps."
   nav="home"
 >
   <div class="mx-auto max-w-[90rem] px-[max(3vw,14px)] pt-[var(--gutter)]">
@@ -122,18 +122,16 @@ await renderPageToCanvas(file, 0, { canvas, track: "en" });`,
         <a href={u("mobile/")} class="mt-auto inline-flex min-h-11 items-center self-start pt-4 font-semibold text-indigo-hi underline underline-offset-4 hover:text-white">The mobile SDKs</a>
       </article>
 
-      <article class="panel hatch grid gap-[var(--gutter)] p-[var(--gutter)] sm:grid-cols-2 lg:col-span-8" aria-label="Coming soon">
-        <div class="border border-rule bg-slate-ground p-5 md:p-6">
-          <h3 class="flex flex-wrap items-center gap-3 font-display text-xl text-[#c3c8de]">
-            Studio <small class="border border-rule bg-slate-ground px-1.5 font-sans text-[11px] leading-[18px] font-semibold tracking-[0.04em] text-mute uppercase">Soon</small>
-          </h3>
-          <p class="mt-2 text-[15px] text-[#c3c8de]">Clean, translate, letter and pack chapters into <code class="font-mono text-[13.5px]">.omc</code>.</p>
+      <article class="panel tone-10 grid gap-[var(--gutter)] p-[var(--gutter)] sm:grid-cols-2 lg:col-span-8" aria-label="Desktop apps">
+        <div class="flex flex-col border border-rule bg-slate-ground p-5 md:p-6">
+          <h3 class="font-display text-2xl text-white">Studio</h3>
+          <p class="mt-2 text-[15.5px] text-foreground">Clean, translate, letter and pack chapters into <code class="font-mono text-[13.5px]">.omc</code>, on Windows, macOS and Linux.</p>
+          <a href={u("studio/")} class="mt-auto inline-flex min-h-11 items-center self-start pt-4 font-semibold text-indigo-hi underline underline-offset-4 hover:text-white">Download the Studio</a>
         </div>
-        <div class="border border-rule bg-slate-ground p-5 md:p-6">
-          <h3 class="flex flex-wrap items-center gap-3 font-display text-xl text-[#c3c8de]">
-            Reader <small class="border border-rule bg-slate-ground px-1.5 font-sans text-[11px] leading-[18px] font-semibold tracking-[0.04em] text-mute uppercase">Soon</small>
-          </h3>
-          <p class="mt-2 text-[15px] text-[#c3c8de]">Read <code class="font-mono text-[13.5px]">.omc</code> chapters on phones, desktops and E-Ink, switching language per chapter.</p>
+        <div class="flex flex-col border border-rule bg-slate-ground p-5 md:p-6">
+          <h3 class="font-display text-2xl text-white">Reader</h3>
+          <p class="mt-2 text-[15.5px] text-foreground">Read <code class="font-mono text-[13.5px]">.omc</code> chapters on Windows, macOS and Linux, switching language whenever you like.</p>
+          <a href={u("reader/")} class="mt-auto inline-flex min-h-11 items-center self-start pt-4 font-semibold text-indigo-hi underline underline-offset-4 hover:text-white">Download the Reader</a>
         </div>
       </article>
     </div>

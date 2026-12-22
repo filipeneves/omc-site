@@ -1,0 +1,22 @@
+---
+import AppPage from "@/components/AppPage.astro";
+import { reader } from "@/lib/apps";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+
+<AppPage
+  id="reader"
+  app={reader}
+  title="Read .omc chapters"
+  description="OMC Reader opens .omc manga chapters and switches between their languages. Download it for Windows, macOS and Linux."
+  lede="OMC Reader is a small desktop app for .omc files. Open a chapter, pick a language, and switch to another one, or to the untouched scan, at any time."
+  features={[
+    ["Languages", "Switch between every translation in the file, or hold R to look at the raw page."],
+    ["Layouts", "Single page, two-page spreads or vertical scroll, right to left or left to right."],
+    ["Learning", "Show the Japanese text with furigana, only for the kanji above your school grade."],
+    ["E-Ink", "A high-contrast mode for E-Ink screens."],
+    ["Private", "Chapters open from your computer. Nothing is uploaded."],
+  ]}
+  other={{ text: "Want to make or translate chapters?", label: "Get the Studio", href: base + "studio/" }}
+/>

@@ -1,0 +1,24 @@
+---
+import AppPage from "@/components/AppPage.astro";
+import { studio } from "@/lib/apps";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+
+<AppPage
+  id="studio"
+  app={studio}
+  title="Make .omc chapters"
+  description="Open Manga Chapter Studio cleans, translates, letters and packs manga chapters into .omc files. Download it for Windows, macOS and Linux."
+  lede="Open Manga Chapter Studio takes a chapter from scans to a finished file: clean the page, translate and letter it in as many languages as you like, and save it all as one .omc. The original scan always stays in the file."
+  features={[
+    ["Start", "Import scans, or a CBZ or CB7 archive with its series details."],
+    ["Clean and mask", "Find speech bubbles, cover the original text, and retouch the page with brush, clone, heal and fill tools."],
+    ["Translate", "Work in a table of every line, and exchange scripts as CSV, TXT, XLIFF or PO."],
+    ["Letter", "Embed your own fonts, set vertical or horizontal text, and add furigana to Japanese."],
+    ["Check", "See overflowing text, missing translations and missing glyphs before you save."],
+    ["Export", "Turn any language into CBZ, CB7, PDF or PNG for readers that do not open .omc."],
+    ["AI help", "Optional, with your own API keys. Nothing is sent anywhere unless you use it."],
+  ]}
+  other={{ text: "Only want to read?", label: "Get OMC Reader", href: base + "reader/" }}
+/>

@@ -34,7 +34,7 @@ The home of Open Manga Chapter (`.omc`), a container format for one manga chapte
 
 - Specification 1.0.0 is the first public release (internal versions before it are not published).
 - Libraries: JavaScript `@nelen/omc-js` (npm, repo github.com/filipeneves/omc-js); Android `io.github.filipeneves:omc-core` and `omc-android` (repo github.com/filipeneves/omc-android); Swift package `omc-swift` with `OMC` and `OMCUI` (repo github.com/filipeneves/omc-swift). All tagged 1.0.0. The npm and Maven packages are not published yet.
-- Apps: OMC Studio (authoring) and OMC Reader (desktop, Tauri) live in github.com/filipeneves/openmangachapter and are not released; the site lists them as coming soon.
+- Apps: OMC Studio (authoring) and OMC Reader (desktop, Tauri) live in github.com/filipeneves/openmangachapter. Both are 1.0.0, for Windows, macOS and Linux, released separately. That repository is private, so the installers are published as releases of omc-site and linked from `src/lib/apps.ts`. They are not code-signed.
 - Everything is under the owner's own handle (filipeneves), not an organisation.
 
 ## Capabilities and Constraints
@@ -62,4 +62,4 @@ The home of Open Manga Chapter (`.omc`), a container format for one manga chapte
 1. Show the format working, not described: every claim the site makes should be demonstrable on the page.
 2. The specification is the product's core; it must stay complete, precise and easy to navigate.
 3. Each audience reaches its next step quickly without the others getting in the way.
-4. Say only what is true today: unreleased apps and unpublished packages are labelled as such.
+4. Say only what is true today: unreleased or unsigned apps and unpublished packages are labelled as such.

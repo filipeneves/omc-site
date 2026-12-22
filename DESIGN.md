@@ -238,7 +238,7 @@ Every corner is square (`--radius` and every Tailwind radius token resolve to 0p
 
 Three recurring marks carry state and structure:
 - **The cut corner:** a 14px corner removed from the top-right by one 1.5px diagonal stroke in Highlight Indigo, its ground color matched to the surface beneath (`--cut-ground`). It marks "you are here": the current nav item, the current page thumbnail, the on state of a toggle, the current tooling tab.
-- **The hatch:** -45° lines in Ink Rule every 6px over a muted label. It marks unreleased items (Studio, Reader) and is paired with a "Soon" tag and `aria-disabled`.
+- **The hatch:** -45° lines in Ink Rule every 6px over a muted label. It marks unreleased items (none at present) and is paired with a "Soon" tag and `aria-disabled`.
 - **The slanted gutter:** a 48px diagonal clip shared by two panels of one tier.
 
 The only round forms are the note markers placed on the sample page artwork, which follow the manga page's own convention for annotation.
